@@ -1,0 +1,52 @@
+'use strict';
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
+const zlib=require('node:zlib'),crypto=require('node:crypto');
+const small=process.argv.includes('--n4r2');
+const sketch=small?'MotionAquariumZeroN4R2':'MotionAquariumZero';
+const base=path.resolve(__dirname,'../../../.build',sketch,sketch+'.ino');
+const read=suffix=>fs.readFileSync(base+suffix+'.bin');
+const app=read(''),part=read('.partitions'),merged=read('.merged');
+const pageText=fs.readFileSync(path.join(__dirname,'../ConsolePage.h'),'utf8');
+const page=Buffer.from(pageText.slice(pageText.indexOf('{')+1,pageText.indexOf('};')).split(',').filter(x=>x.trim()).map(Number));
+const html=zlib.gunzipSync(page).toString();
+assert(!html.includes('WebAssembly')&&!html.includes('@@'));
+assert(app.includes(page),'Generated control page differs from compiled image');
+assert.deepEqual([...html.matchAll(/data-scene="(\w+)"/g)].map(m=>m[1]),['reef','symbol','pixel']);
+assert.deepEqual([...html.matchAll(/data-game="(\w+)"/g)].map(m=>m[1]),['stars','sand','neptune']);
+assert(!html.includes('抓水母')&&!html.includes('chase'));
+const artSource=fs.readFileSync(path.join(__dirname,'../PixelArt.h'),'ascii');
+const dots=Buffer.from(artSource.split('uint8_t dots[]={')[1].split('};')[0].split(',').filter(n=>n.trim()).map(Number));
+const dotsAt=app.indexOf(dots);
+assert(dots.length>100000&&dotsAt>=0&&app.indexOf(dots,dotsAt+1)<0,'Expected one copy of the lagoon sprites');
+assert(!app.includes(Buffer.from('WebAssembly')));
+assert.equal(app[0],0xe9);
+assert.equal(app.readUInt16LE(12),9,'Expected ESP32-S3 image');
+const flashBytes=(small?4:8)*1024*1024;
+assert.equal(merged.length,flashBytes);
+const boot=read('.bootloader');
+for(const image of [boot,app,merged])assert.equal(2**(20+(image[3]>>4)),flashBytes,'Wrong flash size in image');
+assert(merged.subarray(0,boot.length).equals(boot));
+const entries={};
+for(let i=0;part.readUInt16LE(i)===0x50aa;i+=32){
+  const name=part.subarray(i+12,i+28).toString().split('\0')[0];
+  entries[name]=[part.readUInt32LE(i+4),part.readUInt32LE(i+8)];
+}
+assert.deepEqual(entries.nvs,[0x9000,0x5000]);assert.deepEqual(entries.app0,[0x10000,small?0x300000:0x660000]);
+assert.deepEqual(entries.otadata,[0xe000,0x2000]);
+assert.deepEqual(entries.coredump,[flashBytes-0x10000,0x10000]);
+assert(merged.subarray(0x8000,0x8000+part.length).equals(part));
+assert(merged.subarray(entries.app0[0],entries.app0[0]+app.length).equals(app));
+assert(app.length<=entries.app0[1]);
+let end=0x9000;
+for(const [start,size] of Object.values(entries).sort((a,b)=>a[0]-b[0])){
+  assert(start>=end&&size>0&&start+size<=flashBytes,'Overlapping or out-of-bounds partition');end=start+size;
+}
+const sha256=data=>crypto.createHash('sha256').update(data).digest('hex');
+const names=['FastReefMath.h','ReefArt.h','partitions.csv'];
+for(const name of names)assert.equal(sha256(fs.readFileSync(path.join(__dirname,'..',name))),sha256(fs.readFileSync(path.join(__dirname,'../../ReefTapZero',name))));
+const map=fs.readFileSync(base+'.map','utf8');
+assert(!/PrismChaseArt|ChaseTank|ChaseLayers|prismChase|chase_art/.test(map),'Old scene in linker map');
+const stats={sketch,flashBytes,appBytes:app.length,partitionBytes:entries.app0[1],freeBytes:entries.app0[1]-app.length,percent:(100*app.length/entries.app0[1]).toFixed(2),gzipBytes:page.length,sha256:sha256(app)};
+const logDir=path.resolve(__dirname,'../../../.build/motion-tests');
+fs.mkdirSync(logDir,{recursive:true});
+console.log(stats);fs.writeFileSync(path.join(logDir,small?'image-n4r2.json':'image.json'),JSON.stringify(stats,null,2));

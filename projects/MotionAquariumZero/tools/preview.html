@@ -1,0 +1,22 @@
+<section class="preview" aria-label="体感模拟器">
+  <div class="displayHead">
+    <strong id="nowPlaying">荧光鱼缸</strong>
+    <span class="displaySize">240 × 240</span>
+    <button id="pause" class="pause" aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+  </div>
+  <div class="displayCase">
+    <canvas id="view" width="240" height="240" tabindex="0" aria-label="按住画面模拟倾斜，松开回正，也可以按方向键"></canvas>
+    <div id="puck" hidden></div>
+    <span id="paused" hidden>已暂停</span>
+  </div>
+  <p id="guide">按住画面或使用方向键模拟倾斜，松开回正</p>
+  <div id="tryEffects">
+    <button data-effect="tap"><svg><use href="#feedIcon"/></svg>轻敲</button>
+    <button data-effect="wave"><svg><use href="#waveIcon"/></svg>轻晃</button>
+    <button data-effect="storm"><svg><use href="#stormIcon"/></svg>海啸</button>
+    <button data-effect="spin"><svg><use href="#repeatIcon"/></svg>漩涡</button>
+    <button data-effect="sleep"><svg><use href="#moonIcon"/></svg>静置</button>
+  </div>
+</section>
+<!--AUTO-->
+<button id="auto" class="secondary"><svg><use href="#gameIcon"/></svg><span>自动演示一轮</span></button>

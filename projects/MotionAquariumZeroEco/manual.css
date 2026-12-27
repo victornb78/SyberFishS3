@@ -1,0 +1,17 @@
+.manual{margin-top:20px}
+.manualHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 1px 10px}
+.manualHead h2{font-size:14px;letter-spacing:.6px;flex:none}
+#sceneHint,#effectNote{font-size:12px;color:var(--text)}
+#sceneHint{text-align:right}
+#effectNote{margin:9px 1px 0}
+.effectPad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.effectPad button{--tint:#73eed6;min-height:76px;font-size:12px;line-height:1.35;flex-direction:column;gap:9px;background:linear-gradient(#152839,#101e2e);border:1px solid #283d51;color:#e6f2fc}
+.effectPad [data-effect=shake]{--tint:#73cdff}
+.effectPad [data-effect=tsunami]{--tint:#ffbc81}
+.effectPad [data-effect=vortex]{--tint:#c3a6ff}
+.effectPad [data-effect=sleep]{--tint:#ffe3a1}
+.effectPad svg{color:var(--tint);width:25px;height:25px}
+.effectPad button:not(:disabled):active,.effectPad .playing{border-color:var(--tint);background:#20384a;color:var(--tint);opacity:1}
+.manual.inGame .effectPad button:first-child{grid-column:1/-1;min-height:46px;flex-direction:row}
+.manual.inGame [data-effect]{display:none}
+@media(max-width:360px){.effectPad{gap:4px}.effectPad button{font-size:11px;min-height:68px;gap:6px}.manualHead{gap:5px}.manualHead h2{font-size:13px}.manualHead #sceneHint{font-size:11px}}

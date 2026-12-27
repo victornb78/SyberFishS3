@@ -1,0 +1,1 @@
+esp32:esp32:esp32s3:CPUFreq=160,FlashSize=8M,FlashMode=qio,PartitionScheme=custom,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=cdc,EraseFlash=none

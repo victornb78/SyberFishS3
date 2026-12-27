@@ -1,0 +1,25 @@
+    <section class="manual" id="manual" aria-labelledby="manualTitle">
+      <div class="manualHead">
+        <h2 id="manualTitle">手动互动</h2>
+        <span id="sceneHint" role="status">正在读取鱼缸状态…</span>
+      </div>
+      <div class="effectPad">
+        <button type="button" id="sceneAction" disabled>
+          <svg aria-hidden="true"><use href="#feedIcon"/></svg><span>轻敲投喂</span>
+        </button>
+        <button type="button" data-effect="shake" disabled>
+          <svg aria-hidden="true"><use href="#waveIcon"/></svg><span>轻晃</span>
+        </button>
+        <button type="button" data-effect="tsunami" disabled>
+          <svg aria-hidden="true"><use href="#stormIcon"/></svg><span>海啸</span>
+        </button>
+        <button type="button" data-effect="vortex" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10c0-4 4.3-7 9.6-7C18 3 22 6.5 22 11c0 5.6-5.7 10-12 10M3 10c0 3.7 4.1 6.4 8.4 6.4 4.1 0 7.1-2.3 7.1-5 0-2.4-2.6-4.4-5.8-4.4-3.1 0-5.4 1.6-5.4 3.5 0 1.6 1.8 2.6 3.9 2.6 1.8 0 3.1-.8 3.1-1.9"/></svg>
+          <span>漩涡</span>
+        </button>
+        <button type="button" data-effect="sleep" disabled>
+          <svg aria-hidden="true"><use href="#moonIcon"/></svg><span>一键静置</span>
+        </button>
+      </div>
+      <small id="effectNote" hidden></small>
+    </section>

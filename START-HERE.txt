@@ -1,0 +1,20 @@
+﻿赛博鱼缸新手教程——进阶篇1（加速度传感器）
+微雪 ESP32-S3-Zero N8R8  ·  GY-521  ·  1.54 英寸 240 × 240 八针 SPI ST7789
+2026-12-18  /  体感鱼缸完整版  /  Eco 方向修正版
+
+想先看效果
+完整解压到较短的英文路径，例如 D:\GY521\，盘符可换。用电脑上的 Edge 或 Chrome 打开 outputs/motion-zero-eco/index.html。按住画面或用方向键模拟倾斜。这是电脑模拟，不能代替硬件自检。
+
+想装到板子
+1. 确认主板是 N8R8（8 MB Flash 和 8 MB OPI PSRAM）。本入口不适用 N4R2、C3 或常规 N16R8。先断开供电，按 wiring.png 接线，固定棱镜和传感器，避免裸线相碰。
+2. 只打开 projects/MotionAquariumZeroEco/MotionAquariumZeroEco.ino。不要单独复制这个文件，不要移走旁边的 MotionAquariumZero 文件夹，也要保留同目录的 partitions.csv。
+3. 如果用 AI 代为操作，打开解压后的整个文件夹，发给它下面这段话。
+
+请先读 README.md 和接线图 wiring.png。按本机已安装的 Arduino CLI 环境，先检查再补装依赖。按 FQBN.txt 编译 projects/MotionAquariumZeroEco，保留自定义分区、OPI PSRAM 和 Adafruit_ST7789，不切换到其它草图，不修改库文件。先告诉我编译是否通过。只有我说要烧录，且确认目标串口、ESP32-S3、8 MB Flash 和主板型号都对应这块微雪 N8R8 后，才执行上传。若有多块板先让我确认。不要全片擦除。核对写入校验、启动日志及 GY-521 状态，不能直接读到就让我提供真实日志。
+
+4. 自己编译可按 README.md 操作。烧录会替换开发板当前程序，先保留已有工程。此包是 Arduino 源码，不含一键烧录器。
+
+第一次开机
+平放约 1 秒，看到荧光鱼缸后轻敲底座。热点默认关闭，运行中短按一次 BOOT，按屏幕信息连接 MotionZero-XXXX，演示密码 12345678，手机浏览器打开 http://192.168.4.1/ 。再次短按可提前返回画面。手机断开该热点，约 45 秒无设备连接后热点自动关闭。
+
+方向、玩法、排错和手动编译请看 README.md。
